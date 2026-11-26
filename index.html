@@ -1,0 +1,634 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>The North Pole Express — Print-Ready Game Pack</title>
+<style>
+  @page {
+    size: letter portrait;
+    margin: 0.4in;
+  }
+
+  * {
+    box-sizing: border-box;
+    -webkit-print-color-adjust: exact !important;
+    print-color-adjust: exact !important;
+  }
+
+  body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    margin: 0;
+    padding: 0;
+    background: #e9ecef;
+    color: #1f2937;
+  }
+
+  .screen-banner {
+    background: #1b4332;
+    color: #fff;
+    padding: 14px 24px;
+    text-align: center;
+    font-size: 14px;
+    border-bottom: 4px solid #b91c1c;
+  }
+
+  .screen-banner button {
+    background: #f59e0b;
+    color: #111827;
+    border: none;
+    padding: 8px 18px;
+    font-weight: 700;
+    border-radius: 6px;
+    cursor: pointer;
+    margin-left: 16px;
+    font-size: 14px;
+  }
+
+  .page {
+    width: 7.7in;
+    min-height: 10.2in;
+    margin: 20px auto;
+    background: #ffffff;
+    padding: 0.25in;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+    page-break-after: always;
+    break-after: page;
+    position: relative;
+  }
+
+  .page:last-child {
+    page-break-after: auto;
+    break-after: auto;
+  }
+
+  @media print {
+    body { background: #fff; }
+    .screen-banner { display: none; }
+    .page {
+      margin: 0;
+      padding: 0;
+      box-shadow: none;
+      width: 100%;
+      min-height: auto;
+    }
+  }
+
+  h1, h2, h3 { margin: 0; }
+
+  .page-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-bottom: 3px solid #991b1b;
+    padding-bottom: 6px;
+    margin-bottom: 12px;
+  }
+
+  .page-header h1 {
+    font-size: 20px;
+    color: #991b1b;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+  }
+
+  .page-header span {
+    font-size: 12px;
+    font-weight: 600;
+    color: #166534;
+    background: #dcfce7;
+    padding: 3px 10px;
+    border-radius: 12px;
+    border: 1px solid #86efac;
+  }
+
+  /* Rules Page Styling */
+  .rules-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+    font-size: 11.5px;
+    line-height: 1.4;
+  }
+
+  .rule-box {
+    border: 1.5px solid #cbd5e1;
+    border-radius: 8px;
+    padding: 10px 12px;
+    background: #f8fafc;
+  }
+
+  .rule-box h2 {
+    font-size: 13.5px;
+    color: #14532d;
+    border-bottom: 1.5px solid #cbd5e1;
+    padding-bottom: 4px;
+    margin-bottom: 6px;
+    text-transform: uppercase;
+  }
+
+  .rule-box ul, .rule-box ol {
+    margin: 4px 0 0 18px;
+    padding: 0;
+  }
+
+  .rule-box li { margin-bottom: 4px; }
+
+  .space-legend {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 6px;
+    margin-top: 6px;
+  }
+
+  .legend-item {
+    display: flex;
+    align-items: flex-start;
+    gap: 8px;
+    padding: 5px 8px;
+    border-radius: 6px;
+    border: 1px solid #cbd5e1;
+    background: #fff;
+  }
+
+  .badge {
+    display: inline-block;
+    min-width: 68px;
+    text-align: center;
+    font-weight: 700;
+    font-size: 10px;
+    padding: 3px 6px;
+    border-radius: 4px;
+    color: #fff;
+    text-transform: uppercase;
+    flex-shrink: 0;
+  }
+
+  .bg-blue { background: #1d4ed8; }
+  .bg-red { background: #b91c1c; }
+  .bg-yellow { background: #d97706; }
+  .bg-green { background: #15803d; }
+  .bg-purple { background: #6d28d9; }
+  .bg-gold { background: #b45309; }
+
+  /* Board Layout Styling */
+  .board-container {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 10px;
+    margin-top: 8px;
+  }
+
+  .board-tile {
+    border: 2.5px solid #334155;
+    border-radius: 10px;
+    padding: 8px 10px;
+    height: 1.38in;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    position: relative;
+  }
+
+  .tile-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-weight: 800;
+    font-size: 14px;
+  }
+
+  .tile-num {
+    background: #1e293b;
+    color: #fff;
+    width: 26px;
+    height: 26px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 13px;
+  }
+
+  .tile-type {
+    font-size: 10px;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    padding: 2px 7px;
+    border-radius: 4px;
+    color: #fff;
+  }
+
+  .tile-title {
+    font-weight: 700;
+    font-size: 12.5px;
+    margin: 3px 0;
+  }
+
+  .tile-desc {
+    font-size: 10.5px;
+    line-height: 1.28;
+    color: #334155;
+  }
+
+  .tile-blue { background: #eff6ff; border-color: #1d4ed8; }
+  .tile-red { background: #fef2f2; border-color: #b91c1c; }
+  .tile-yellow { background: #fffbeb; border-color: #d97706; }
+  .tile-green { background: #f0fdf4; border-color: #15803d; }
+  .tile-purple { background: #f5f3ff; border-color: #6d28d9; }
+  .tile-start { background: #f1f5f9; border-color: #0f172a; border-style: double; border-width: 4px; }
+  .tile-finish { background: #fef3c7; border-color: #b45309; border-style: double; border-width: 4px; }
+
+  .arrow-hint {
+    position: absolute;
+    bottom: 4px;
+    right: 8px;
+    font-size: 11px;
+    font-weight: 700;
+    color: #64748b;
+  }
+
+  /* Card Grid Styling (3 columns x 4 rows = 12 cards per page) */
+  .card-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 8px;
+  }
+
+  .card {
+    border: 1.5px dashed #64748b;
+    border-radius: 8px;
+    padding: 4px;
+    height: 2.28in;
+    display: flex;
+  }
+
+  .card-inner {
+    border: 2.5px solid #1d4ed8;
+    border-radius: 6px;
+    width: 100%;
+    height: 100%;
+    padding: 8px 9px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    background: #ffffff;
+  }
+
+  .card-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-bottom: 1.5px solid #e2e8f0;
+    padding-bottom: 4px;
+    font-size: 9.5px;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 0.4px;
+  }
+
+  .card-title {
+    font-size: 12px;
+    font-weight: 800;
+    margin-top: 4px;
+    color: #0f172a;
+  }
+
+  .card-body {
+    font-size: 11px;
+    line-height: 1.35;
+    color: #1e293b;
+    flex-grow: 1;
+    display: flex;
+    align-items: center;
+  }
+
+  .card-footer {
+    font-size: 9px;
+    font-weight: 600;
+    color: #475569;
+    border-top: 1px dashed #cbd5e1;
+    padding-top: 3px;
+    text-align: center;
+  }
+
+  .c-blue .card-inner { border-color: #1d4ed8; background: #f8fafc; }
+  .c-blue .card-header { color: #1d4ed8; }
+
+  .c-red .card-inner { border-color: #b91c1c; background: #fffafa; }
+  .c-red .card-header { color: #b91c1c; }
+
+  .c-green .card-inner { border-color: #15803d; background: #f7fee7; }
+  .c-green .card-header { color: #15803d; }
+
+  .cut-note {
+    text-align: center;
+    font-size: 10.5px;
+    color: #64748b;
+    margin-top: 6px;
+    font-style: italic;
+  }
+</style>
+</head>
+<body>
+
+<div class="screen-banner">
+  <strong>The North Pole Express — Print-Ready Pack (7 Pages)</strong> | Best printed on US Letter (8.5" &times; 11") paper or cardstock.
+  <button onclick="window.print()">Print Game Pack</button>
+</div>
+
+<!-- ==================== PAGE 1: OFFICIAL RULEBOOK ==================== -->
+<div class="page">
+  <div class="page-header">
+    <h1>The North Pole Express — Official Rules</h1>
+    <span>6–8 Adults | ~45–60 Mins</span>
+  </div>
+
+  <div class="rules-grid">
+    <div class="rule-box">
+      <h2>1. Setup & Components</h2>
+      <ul>
+        <li><strong>Board:</strong> Place Board Sheet A (Spaces 1–18) and Sheet B (Spaces 19–36) side-by-side in the center of the table.</li>
+        <li><strong>Tokens:</strong> Each player places 1 distinct token on <strong>Space 1</strong>.</li>
+        <li><strong>The Elf NPC:</strong> Place an Elf figurine (or coin/marker) beside <strong>Space 1</strong>.</li>
+        <li><strong>Supplies:</strong> 1 six-sided die (d6), a 30-second timer, and 1 pen + pad of sticky notes/slips per player. Shuffle the Blue, Red, and Green decks separately.</li>
+      </ul>
+    </div>
+
+    <div class="rule-box">
+      <h2>2. Turn Sequence (Strict Order)</h2>
+      <ol>
+        <li><strong>Roll &amp; Move:</strong> Roll 1d6 and move forward that exact number of spaces.</li>
+        <li><strong>Check the Elf NPC:</strong> If you <em>landed on or passed</em> the Elf's space, resolve the Elf Rule immediately before resolving your space.</li>
+        <li><strong>Resolve Space:</strong> Execute the rule for the space you landed on.</li>
+        <li><strong>End Turn:</strong> Pass the die clockwise.</li>
+      </ol>
+    </div>
+
+    <div class="rule-box" style="grid-column: span 2;">
+      <h2>3. Board Spaces & Objective Scoring</h2>
+      <div class="space-legend">
+        <div class="legend-item">
+          <span class="badge bg-blue">Blue (14)</span>
+          <div><strong>Cargo Check:</strong> Active Conductor draws 1 <strong>Blue Ticket Prompt</strong>. All players secretly write an answer in 20 sec. Reveal simultaneously: <strong>Unique answer = +2 spaces</strong>; <strong>Matched answer (1+ others wrote the same core noun/phrase) = +1 space</strong>; Blank/off-topic = 0. <em>(Singular/plural = match; synonyms = unique.)</em></div>
+        </div>
+        <div class="legend-item">
+          <span class="badge bg-red">Red (8)</span>
+          <div><strong>Derailment &amp; Detour:</strong> Draw 1 <strong>Blue Prompt</strong> AND 1 <strong>Red Chaos Modifier</strong>. All players must obey the modifier. Breaking the modifier rule (verified objectively by the table) = <strong>-1 space</strong>. Valid answers score normally (+2 unique / +1 matched).</div>
+        </div>
+        <div class="legend-item">
+          <span class="badge bg-yellow">Yellow (6)</span>
+          <div><strong>Frosty's Rapid-Fire:</strong> Draw 1 <strong>Blue Prompt</strong> and start a <strong>30-second timer</strong>. Going clockwise from the Conductor, shout valid, non-repeated answers. Hesitating &gt;3 seconds (counted aloud: <em>"1-Santa, 2-Santa, 3-Santa"</em>) eliminates you for the round. Whoever says the <strong>final valid answer</strong> before the buzzer moves <strong>+3 spaces</strong>.</div>
+        </div>
+        <div class="legend-item">
+          <span class="badge bg-green">Green (5)</span>
+          <div><strong>Character Crossing:</strong> Draw 1 <strong>Green Station Event</strong> card and follow its instructions immediately.</div>
+        </div>
+        <div class="legend-item">
+          <span class="badge bg-purple">Purple (2)</span>
+          <div><strong>The Family Jury (Spaces 14 &amp; 28):</strong> Draw 1 <strong>Blue Prompt</strong>. Everyone writes their funniest/most accurate family answer (30 sec). Shuffle and read aloud anonymously. On <em>"3-2-1-Point!"</em>, everyone points at their favorite (no voting for yourself). <strong>Most votes = +3 spaces</strong> (ties = +2 each). <strong>2nd most votes = +1 space</strong> (only if 1st place was untied).</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="rule-box">
+      <h2>4. The Elf on the Shelf (NPC)</h2>
+      <ul>
+        <li>Whenever you <strong>land on or pass</strong> the Elf's space during your roll, pick up the Elf and place it beside <strong>any space behind you</strong> (Space 1 up to your current space minus 1).</li>
+        <li><strong>Elf's Tax:</strong> You move <strong>-1 space</strong> unless you immediately answer a rapid-fire Blue Prompt within <strong>5 seconds</strong> of the player to your left reading it.</li>
+      </ul>
+    </div>
+
+    <div class="rule-box">
+      <h2>5. Crossing the Finish Line (1st–8th)</h2>
+      <ul>
+        <li>Exact roll is <strong>not</strong> required to reach <strong>Space 36</strong>.</li>
+        <li>Play continues until <strong>1st, 2nd, and 3rd Place</strong> cross Space 36.</li>
+        <li><strong>Simultaneous Crossing Tiebreaker:</strong> Furthest space past 36 wins; if still tied, roll 1d6 high-roll wins.</li>
+        <li><strong>4th–8th Place:</strong> Once 3rd place finishes, remaining players rank by current space number. Last place is crowned the <strong>"Lump of Coal"</strong> (chooses next movie/drink/dessert).</div>
+      </ul>
+    </div>
+  </div>
+</div>
+
+<!-- ==================== PAGE 2: BOARD SHEET A (SPACES 1-18) ==================== -->
+<div class="page">
+  <div class="page-header">
+    <h1>Game Board — Sheet A (Spaces 1–18)</h1>
+    <span>Place Left of Sheet B</span>
+  </div>
+  <div class="board-container" id="board-a"></div>
+</div>
+
+<!-- ==================== PAGE 3: BOARD SHEET B (SPACES 19-36) ==================== -->
+<div class="page">
+  <div class="page-header">
+    <h1>Game Board — Sheet B (Spaces 19–36)</h1>
+    <span>Place Right of Sheet A</span>
+  </div>
+  <div class="board-container" id="board-b"></div>
+</div>
+
+<!-- ==================== PAGE 4: BLUE DECK (CARDS 1-12) ==================== -->
+<div class="page">
+  <div class="page-header">
+    <h1>Ticket Prompts — Blue Deck (1–12)</h1>
+    <span>Cut Along Dashed Lines</span>
+  </div>
+  <div class="card-grid" id="blue-1"></div>
+</div>
+
+<!-- ==================== PAGE 5: BLUE DECK (CARDS 13-24) ==================== -->
+<div class="page">
+  <div class="page-header">
+    <h1>Ticket Prompts — Blue Deck (13–24)</h1>
+    <span>Cut Along Dashed Lines</span>
+  </div>
+  <div class="card-grid" id="blue-2"></div>
+</div>
+
+<!-- ==================== PAGE 6: RED DECK (CHAOS MODIFIERS 1-12) ==================== -->
+<div class="page">
+  <div class="page-header">
+    <h1>Chaos Modifiers — Red Deck (1–12)</h1>
+    <span>Cut Along Dashed Lines</span>
+  </div>
+  <div class="card-grid" id="red-1"></div>
+</div>
+
+<!-- ==================== PAGE 7: GREEN DECK (STATION EVENTS 1-10) + ELF TRACKER ==================== -->
+<div class="page">
+  <div class="page-header">
+    <h1>Station Events — Green Deck (1–10)</h1>
+    <span>Cut Along Dashed Lines</span>
+  </div>
+  <div class="card-grid" id="green-1"></div>
+</div>
+
+<script>
+  const spaces = [
+    { n: 1, type: 'start', badge: 'START', title: 'The Mall on Dec. 24th', desc: 'All trains start here. Place the Elf NPC beside this space.' },
+    { n: 2, type: 'blue', badge: 'BLUE', title: 'Cargo Check', desc: 'Draw Blue Prompt. Unique = +2 | Match = +1.' },
+    { n: 3, type: 'yellow', badge: 'YELLOW', title: "Frosty's Rapid-Fire", desc: '30s timer! Last valid answer before buzzer = +3.' },
+    { n: 4, type: 'red', badge: 'RED', title: 'Derailment & Detour', desc: 'Blue Prompt + Red Chaos Card. Break rule = -1.' },
+    { n: 5, type: 'blue', badge: 'BLUE', title: 'Cargo Check', desc: 'Draw Blue Prompt. Unique = +2 | Match = +1.' },
+    { n: 6, type: 'green', badge: 'GREEN', title: 'Character Crossing', desc: 'Draw 1 Green Station Event card and resolve.' },
+    { n: 7, type: 'blue', badge: 'BLUE', title: 'Cargo Check', desc: 'Draw Blue Prompt. Unique = +2 | Match = +1.' },
+    { n: 8, type: 'red', badge: 'RED', title: 'Derailment & Detour', desc: 'Blue Prompt + Red Chaos Card. Break rule = -1.' },
+    { n: 9, type: 'yellow', badge: 'YELLOW', title: "Frosty's Rapid-Fire", desc: '30s timer! Last valid answer before buzzer = +3.' },
+    { n: 10, type: 'blue', badge: 'BLUE', title: 'Cargo Check', desc: 'Draw Blue Prompt. Unique = +2 | Match = +1.' },
+    { n: 11, type: 'green', badge: 'GREEN', title: 'Character Crossing', desc: 'Draw 1 Green Station Event card and resolve.' },
+    { n: 12, type: 'blue', badge: 'BLUE', title: 'Cargo Check', desc: 'Draw Blue Prompt. Unique = +2 | Match = +1.' },
+    { n: 13, type: 'red', badge: 'RED', title: 'Derailment & Detour', desc: 'Blue Prompt + Red Chaos Card. Break rule = -1.' },
+    { n: 14, type: 'purple', badge: 'PURPLE', title: 'The Family Jury', desc: 'Anonymous vote! 1st = +3 (ties +2) | 2nd = +1.' },
+    { n: 15, type: 'blue', badge: 'BLUE', title: 'Cargo Check', desc: 'Draw Blue Prompt. Unique = +2 | Match = +1.' },
+    { n: 16, type: 'yellow', badge: 'YELLOW', title: "Frosty's Rapid-Fire", desc: '30s timer! Last valid answer before buzzer = +3.' },
+    { n: 17, type: 'blue', badge: 'BLUE', title: 'Cargo Check', desc: 'Draw Blue Prompt. Unique = +2 | Match = +1.' },
+    { n: 18, type: 'red', badge: 'RED', title: 'Derailment & Detour', desc: 'Blue Prompt + Red Chaos Card. Break rule = -1. (Continue to Sheet B ->)' },
+
+    { n: 19, type: 'green', badge: 'GREEN', title: 'Character Crossing', desc: 'Draw 1 Green Station Event card and resolve.' },
+    { n: 20, type: 'blue', badge: 'BLUE', title: 'Cargo Check', desc: 'Draw Blue Prompt. Unique = +2 | Match = +1.' },
+    { n: 21, type: 'yellow', badge: 'YELLOW', title: "Frosty's Rapid-Fire", desc: '30s timer! Last valid answer before buzzer = +3.' },
+    { n: 22, type: 'blue', badge: 'BLUE', title: 'Cargo Check', desc: 'Draw Blue Prompt. Unique = +2 | Match = +1.' },
+    { n: 23, type: 'red', badge: 'RED', title: 'Derailment & Detour', desc: 'Blue Prompt + Red Chaos Card. Break rule = -1.' },
+    { n: 24, type: 'blue', badge: 'BLUE', title: 'Cargo Check', desc: 'Draw Blue Prompt. Unique = +2 | Match = +1.' },
+    { n: 25, type: 'green', badge: 'GREEN', title: 'Character Crossing', desc: 'Draw 1 Green Station Event card and resolve.' },
+    { n: 26, type: 'red', badge: 'RED', title: 'Derailment & Detour', desc: 'Blue Prompt + Red Chaos Card. Break rule = -1.' },
+    { n: 27, type: 'yellow', badge: 'YELLOW', title: "Frosty's Rapid-Fire", desc: '30s timer! Last valid answer before buzzer = +3.' },
+    { n: 28, type: 'purple', badge: 'PURPLE', title: 'The Family Jury', desc: 'Anonymous vote! 1st = +3 (ties +2) | 2nd = +1.' },
+    { n: 29, type: 'blue', badge: 'BLUE', title: 'Cargo Check', desc: 'Draw Blue Prompt. Unique = +2 | Match = +1.' },
+    { n: 30, type: 'red', badge: 'RED', title: 'Derailment & Detour', desc: 'Blue Prompt + Red Chaos Card. Break rule = -1.' },
+    { n: 31, type: 'green', badge: 'GREEN', title: 'Character Crossing', desc: 'Draw 1 Green Station Event card and resolve.' },
+    { n: 32, type: 'blue', badge: 'BLUE', title: 'Cargo Check', desc: 'Draw Blue Prompt. Unique = +2 | Match = +1.' },
+    { n: 33, type: 'yellow', badge: 'YELLOW', title: "Frosty's Rapid-Fire", desc: '30s timer! Last valid answer before buzzer = +3.' },
+    { n: 34, type: 'red', badge: 'RED', title: 'Derailment & Detour', desc: 'Blue Prompt + Red Chaos Card. Break rule = -1.' },
+    { n: 35, type: 'blue', badge: 'BLUE', title: 'Final Cargo Check', desc: 'Draw Blue Prompt. Unique = +2 | Match = +1.' },
+    { n: 36, type: 'finish', badge: 'FINISH', title: "Santa's Sleigh Launchpad", desc: 'Cross here to lock in 1st, 2nd, or 3rd Place Podium!' }
+  ];
+
+  const badgeColors = {
+    start: '#0f172a', blue: '#1d4ed8', red: '#b91c1c',
+    yellow: '#d97706', green: '#15803d', purple: '#6d28d9', finish: '#b45309'
+  };
+
+  function renderBoard(containerId, slice) {
+    const el = document.getElementById(containerId);
+    slice.forEach(s => {
+      el.innerHTML += `
+        <div class="board-tile tile-${s.type}">
+          <div class="tile-top">
+            <span class="tile-num">${s.n}</span>
+            <span class="tile-type" style="background:${badgeColors[s.type]}">${s.badge}</span>
+          </div>
+          <div class="tile-title">${s.title}</div>
+          <div class="tile-desc">${s.desc}</div>
+          ${s.n < 36 ? `<span class="arrow-hint">&rarr; ${s.n + 1}</span>` : ''}
+        </div>
+      `;
+    });
+  }
+
+  renderBoard('board-a', spaces.slice(0, 18));
+  renderBoard('board-b', spaces.slice(18, 36));
+
+  const blueCards = [
+    { t: 'Reindeer Reject', b: "Name one of Santa's actual reindeer—OR invent the name of a 10th reindeer Santa fired for HR violations." },
+    { t: 'Awkward Greeting', b: "A holiday greeting you'd say to a stranger vs. one you'd say to your least favorite relative." },
+    { t: 'Stocking Stuffer', b: 'Something you find in a stocking that screams "I bought this at a gas station 10 minutes ago."' },
+    { t: 'Letter "C" Chaos', b: 'A holiday-related word starting with "C" that sounds vaguely illegal out of context.' },
+    { t: 'Carol Remix', b: 'A traditional Christmas carol, but replace one word in the title with "Bacon" or "Pants."' },
+    { t: 'Dinner Disaster', b: 'Something eaten at Christmas dinner that has caused a documented family incident.' },
+    { t: 'Dessert Weapon', b: 'A holiday dessert dense enough to double as a doorstop.' },
+    { t: 'Party Fuel', b: 'A beverage served at a holiday party that guarantees someone will start oversharing by 9:00 PM.' },
+    { t: 'Wrapping Emergency', b: 'Something you use to wrap a gift when you run out of tape and wrapping paper.' },
+    { t: 'Snow Grievance', b: 'Something awful about snow that people from warm climates refuse to believe.' },
+    { t: 'Holiday Hanging', b: 'Something you hang up during the holidays that is a massive fire hazard.' },
+    { t: 'Movie Logic', b: 'A popular Christmas movie whose entire plot would be solved in 4 minutes if the characters owned cell phones.' },
+    { t: "Santa's Wardrobe", b: 'Something Santa wears that must smell terrible by December 26th.' },
+    { t: 'Snow Engineering', b: 'Something you build out of snow that immediately collapses.' },
+    { t: 'Workshop Contraband', b: "Something found in Santa's workshop that definitely violates OSHA safety standards." },
+    { t: 'Holiday Scent', b: 'A scent associated with Christmas (real or candle-aisle fiction).' },
+    { t: 'Toxic Flora', b: 'A popular holiday plant that is mildly poisonous to pets and toddlers.' },
+    { t: 'Playlist Earworm', b: 'A musical artist who has made enough money off one Christmas song to buy a small island.' },
+    { t: 'Procrastination Window', b: 'The exact date and hour when normal people finish shopping vs. when you finish.' },
+    { t: 'Christmas Eve Ritual', b: 'Something you do on Christmas Eve strictly out of peer pressure.' },
+    { t: 'Tree Ornament', b: 'Something put on a Christmas tree that was made by a child in 1998 and can never be thrown away.' },
+    { t: 'Peak Holiday', b: 'One of the legitimately best things about the holidays (no sarcasm allowed).' },
+    { t: "Mad Lib: Santa's Confession", b: 'Complete: "Santa skipped us because [Family Member] left out [Food/Drink], and Rudolph ate the [Household Object]."' },
+    { t: 'Mad Lib: Hallmark Plot', b: 'Complete: "A big-city [Profession] moves to a small town to save a failing [Holiday Business], until they fall for a grumpy [Noun]."' }
+  ];
+
+  const redCards = [
+    { t: 'Behind Your Back', b: 'Write your entire answer holding your notepad and pen behind your back. (Completely illegible = 0 spaces).' },
+    { t: 'Non-Dominant Hand', b: 'Write your answer using your non-dominant hand.' },
+    { t: 'Pig Latin Reveal', b: 'Write normally, but when revealing, read your entire answer aloud in Pig Latin without stumbling.' },
+    { t: 'No "E" Allowed', b: 'Your written answer CANNOT contain the letter "E" anywhere.' },
+    { t: '4-Word Telegram', b: 'Your answer must be EXACTLY 4 words long (hyphenated words count as 2).' },
+    { t: 'Alliteration Law', b: 'Every word in your answer must start with the exact same letter.' },
+    { t: 'Eyes Shut Tight', b: 'Write your answer with your eyes tightly closed from pen-down to pen-up.' },
+    { t: 'Rhyme Time', b: 'Your answer must rhyme with "Sleigh" or "Snow".' },
+    { t: 'Tiny Text', b: 'Your entire answer must fit inside a 1-inch square drawn on your slip.' },
+    { t: 'Cave-Person Speak', b: 'Write and read your answer using ONLY one-syllable words.' },
+    { t: 'Reverse Reveal', b: 'Pass your slip to the person on your left before revealing; they must read it in a dramatic movie-trailer voice.' },
+    { t: 'Alphabetical Order', b: 'Write a 3-word phrase where the words are in strict alphabetical order (e.g., "Angry Bad Elf").' }
+  ];
+
+  const greenCards = [
+    { t: 'Buddy the Elf (Sugar Rush)', b: '10s timer: Everyone names a unique breakfast food or candy. Fail/repeat = -1 space. Active Conductor = +2 spaces.' },
+    { t: 'The Grinch (Heart Grew 3 Sizes)', b: 'Pick the player currently in LAST place. Both you and that player move +2 spaces. (If you are in last, move +3).' },
+    { t: 'Clark Griswold (Stapler Incident)', b: 'Roll 1d6. 1–3: Lights short-circuit (-2 spaces). 4–6: Lights turn on! (+3 spaces).' },
+    { t: 'Kevin McCallister (Paint Can Trap)', b: 'Place a coin/marker on any empty space ahead of you. The next player to land on or pass it stops and moves -2 spaces.' },
+    { t: 'Ebenezer Scrooge (Bah Humbug)', b: 'Every player currently ahead of you on the board moves -1 space. You stay put.' },
+    { t: 'Rudolph (Foggy Night)', b: 'Swap positions on the board with the player immediately ahead of you. (If you are in 1st place, move +1 space).' },
+    { t: 'Frosty (Traffic Cop)', b: 'Shout "STOP!" Everyone must freeze for 5 seconds. First person to laugh, blink noticeably, or move = -1 space.' },
+    { t: 'Cousin Eddie (Full Shitter)', b: 'Trade pens/notepads with someone AND move your token to the exact space of the player sitting across from you.' },
+    { t: 'Ralphie Parker (Red Ryder BB Gun)', b: 'Call a number (1–6) and roll 1d6. Guess right = +5 spaces! Guess wrong = -1 space ("You\'ll shoot your eye out").' },
+    { t: 'Die Hard ("Christmas Movie!")', b: 'Instant vote (3-2-1 thumbs up/down): Is Die Hard a Christmas movie? Majority moves +1 space; minority stays put.' }
+  ];
+
+  function renderCards(containerId, list, colorClass, deckLabel, footerText) {
+    const el = document.getElementById(containerId);
+    list.forEach((c, idx) => {
+      el.innerHTML += `
+        <div class="card ${colorClass}">
+          <div class="card-inner">
+            <div class="card-header">
+              <span>${deckLabel}</span>
+              <span>#${idx + 1}</span>
+            </div>
+            <div class="card-title">${c.t}</div>
+            <div class="card-body">${c.b}</div>
+            <div class="card-footer">${footerText}</div>
+          </div>
+        </div>
+      `;
+    });
+  }
+
+  renderCards('blue-1', blueCards.slice(0, 12), 'c-blue', 'Ticket Prompt', 'Unique: +2 | Match: +1');
+  renderCards('blue-2', blueCards.slice(12, 24), 'c-blue', 'Ticket Prompt', 'Unique: +2 | Match: +1');
+  renderCards('red-1', redCards, 'c-red', 'Chaos Modifier', 'Obey Rule or Move -1');
+  renderCards('green-1', greenCards, 'c-green', 'Station Event', 'Resolve Immediately');
+
+  // Add 2 Printable Cut-Out Elf & Trap Tokens on Page 7 to fill the 12-card grid cleanly
+  document.getElementById('green-1').innerHTML += `
+    <div class="card c-red">
+      <div class="card-inner" style="border-style:dotted;">
+        <div class="card-header"><span>NPC Standee</span><span>Cut Out</span></div>
+        <div class="card-title" style="text-align:center; font-size:15px;">ELF ON THE SHELF</div>
+        <div class="card-body" style="text-align:center; justify-content:center;">Fold in half to stand beside Space 1. Land on or pass = move Elf behind you &amp; answer in 5s or -1!</div>
+        <div class="card-footer">Official NPC Token</div>
+      </div>
+    </div>
+    <div class="card c-green">
+      <div class="card-inner" style="border-style:dotted;">
+        <div class="card-header"><span>Trap Marker</span><span>Cut Out</span></div>
+        <div class="card-title" style="text-align:center; font-size:15px;">KEVIN'S PAINT CAN</div>
+        <div class="card-body" style="text-align:center; justify-content:center;">Use this token when Green Card #4 (Kevin McCallister) is drawn to mark the booby-trapped space!</div>
+        <div class="card-footer">Official Hazard Token</div>
+      </div>
+    </div>
+  `;
+</script>
+
+</body>
+</html>
